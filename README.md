@@ -5,8 +5,8 @@ PizzaHub is a full-stack pizza marketplace. Customers browse admin-approved pizz
 | | |
 |---|---|
 | **Live website** | _Not deployed yet — replace this line with the Vercel URL after deployment._ |
-| **Client repo** | https://github.com/rahatlab/pizzahub-client |
-| **Server repo** | https://github.com/rahatlab/pizzahub-server |
+| **Client repo** | https://github.com/rahatBytes/pizzahub-client |
+| **Server repo** | https://github.com/rahatBytes/pizzahub-server |
 
 ## Key features
 
@@ -63,8 +63,8 @@ Prerequisites: **Node.js 22+**, npm, a MongoDB database (Atlas or local), a Stri
 
 ```bash
 # 1. Clone both repositories side by side
-git clone https://github.com/rahatlab/pizzahub-client.git
-git clone https://github.com/rahatlab/pizzahub-server.git
+git clone https://github.com/rahatBytes/pizzahub-client
+git clone https://github.com/rahatBytes/pizzahub-server
 
 # 2. Install dependencies
 cd pizzahub-client && npm install
