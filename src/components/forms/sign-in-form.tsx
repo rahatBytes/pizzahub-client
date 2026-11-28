@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { authClient } from "@/lib/auth-client"
+import { clearApiTokenCache } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { PasswordInput } from "@/components/forms/password-input"
@@ -29,6 +30,9 @@ export function SignInForm({ redirectTo }: { redirectTo: string }) {
     event.preventDefault()
     setPending(true)
 
+    // Always start a session with a clean token cache — otherwise a token
+    // cached for a previously signed-in account would be reused here.
+    clearApiTokenCache()
     const { error } = await authClient.signIn.email({
       email: email.trim(),
       password,

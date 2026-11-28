@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { authClient } from "@/lib/auth-client"
+import { clearApiTokenCache } from "@/lib/api"
 import { cn } from "@/lib/utils"
 import type { CurrentUser, Role } from "@/types"
 
@@ -134,6 +135,7 @@ export function DashboardShell({
   const showUpgrade = user.role === "vendor" && user.subscriptionPlan !== "premium"
 
   const handleSignOut = async () => {
+    clearApiTokenCache()
     await authClient.signOut()
     router.push("/sign-in")
     router.refresh()

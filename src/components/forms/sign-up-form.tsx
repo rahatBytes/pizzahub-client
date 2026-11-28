@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { authClient } from "@/lib/auth-client"
+import { clearApiTokenCache } from "@/lib/api"
 import { DASHBOARD_PATH } from "@/lib/constants"
 import { passwordSchema } from "@/lib/validators"
 import { cn } from "@/lib/utils"
@@ -40,6 +41,8 @@ export function SignUpForm({ redirectTo }: { redirectTo?: string }) {
     }
 
     setPending(true)
+    // Never reuse a token cached for a different account.
+    clearApiTokenCache()
     const { error } = await authClient.signUp.email({
       name: name.trim(),
       email: email.trim(),

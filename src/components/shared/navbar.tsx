@@ -17,6 +17,7 @@ import {
 import { Logo } from "@/components/shared/logo"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { clearApiTokenCache } from "@/lib/api"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -63,6 +64,7 @@ export function Navbar() {
   const isDark = resolvedTheme === "dark"
 
   const handleSignOut = async () => {
+    clearApiTokenCache()
     await authClient.signOut()
     setMobileOpen(false)
     router.push("/")

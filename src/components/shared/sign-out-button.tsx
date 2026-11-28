@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 import { authClient } from "@/lib/auth-client"
+import { clearApiTokenCache } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 
 export function SignOutButton() {
@@ -12,6 +13,8 @@ export function SignOutButton() {
 
   async function signOut() {
     setPending(true)
+    // Drop the cached JWT so the next account never reuses this user's token.
+    clearApiTokenCache()
     const { error } = await authClient.signOut()
 
     if (error) {
